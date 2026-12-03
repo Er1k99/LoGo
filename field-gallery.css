@@ -50,12 +50,6 @@
   color: #fff;
   font-size: clamp(1.25rem, 2vw, 1.65rem);
 }
-.field-feature figcaption {
-  margin-top: .65rem;
-  max-width: 58ch;
-  line-height: 1.5;
-  color: #d1d4d9;
-}
 @media (max-width: 39rem) {
   .field-showcase .field-intro { grid-template-columns: 1fr; gap: 1.1rem; }
   .field-showcase .field-count { display: flex; gap: 1rem; align-items: center; padding-left: .85rem; }

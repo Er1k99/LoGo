@@ -22,7 +22,7 @@
     <button class="section-toggle" type="button" hidden aria-expanded="false" aria-controls="page-sections">Sections</button>
     <nav id="page-sections" aria-label="Page sections">
       <a href="#overview">The Idea</a>
-      <a href="#demonstrations">Field trials</a>
+      <a href="#demonstrations">Experiments</a>
       <a href="#method">Method</a>
       <a href="#indoor-simulations">Indoor navigation</a>
     </nav>
@@ -34,7 +34,6 @@
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-content wrap">
           <div class="hero-copy">
-            <p class="research-area">T800 <span aria-hidden="true">/</span> Active vision</p>
             <h1><span class="hero-name">LoGo: Look-to-Go</span> <span class="hero-title"><span class="title-phrase">via Task-Driven</span> Active Vision for Legged Mobility</span></h1>
             <div class="paper-links">
               <a class="paper-link primary" href="project-video.html"><span class="play-icon" aria-hidden="true"></span> Project video</a>
@@ -90,8 +89,14 @@
     </header>
 
     <section class="idea-band" id="overview" aria-label="The Idea">
+      <section class="paper-abstract wrap" id="abstract" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>Humans actively seek out task-relevant visual information, directing their gaze toward regions that can inform subsequent actions. In contrast, robotic locomotion often relies on fixed or predefined perceptual strategies, limiting its ability to anticipate terrain changes and explore alternative paths during movement.</p>
+        <p>To address this limitation, we introduce LoGo (Look-to-Go), a bio-inspired, end-to-end reinforcement learning framework that jointly learns task-aware active visual perception, goal-directed navigation, and whole-body locomotion within a single policy. By reasoning over its complementary spatial memory, body state, and immediate surrounding, our framework allows the robot to learn anticipatory visual behaviors that emerge from task-driven learning.</p>
+        <p>This allows the robot to direct its gaze to proactively inspect potential routes, navigate around obstacles, and even adapt its motion to fit through narrow passages, without explicit viewpoint supervision or observation-specific rewards. Our results suggest such task-driven coupled perception and locomotion strategy may provide a foundation for more autonomous and adaptive embodied intelligence.</p>
+      </section>
       <div class="idea-inner wrap">
-        <h2 id="idea-title">LoGo unifies <span class="title-phrase">where to look,</span> <span class="title-phrase">where to go,</span> and <span class="title-phrase">how to move</span> in a single end-to-end RL policy.</h2>
+        <h2 id="idea-title">LoGo unifies <em class="title-phrase idea-highlight">where to look</em>, <em class="title-phrase">where to go</em>, and <em class="title-phrase">how to move</em> in a single end-to-end RL policy.</h2>
       </div>
       <figure class="idea-figure wrap">
         <video class="idea-art" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="436" poster="assets/film/idea-maze-wide.webp" aria-label="The T800 turns through a winding block maze, with head and body directions overlaid">
@@ -105,29 +110,41 @@
     </section>
 
     <section class="field-band field-showcase" id="demonstrations" aria-labelledby="field-title"><div class="wrap">
-      <div class="field-intro"><div><h2 id="field-title">Real-world demonstrations</h2><p class="section-intro">A full-size T800 moves through four settings. Watch how its heading, shoulders, and feet respond to the space available.</p></div>
+      <div class="field-intro"><div><h2 id="field-title">Real-world Experiments</h2><p class="section-intro">We evaluated LoGo on the full-size T800 humanoid, testing its ability to navigate indoors and outdoors and to regain its balance after pushes and kicks.</p></div>
         <aside class="field-count"><b>30<span> / </span>30</b><p>outdoor trials completed across three routes in one urban setting. Each route was 170–200 m and repeated ten times.</p></aside>
       </div>
       <div class="field-deck" id="hardware-clips">
         <figure class="field-feature" id="trial-narrow-gap">
-          <div class="clip-head"><h3 id="title-narrow-gap">Through a 60&nbsp;cm passage</h3></div>
-          <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="540" poster="assets/film/narrow-gap.webp" aria-labelledby="title-narrow-gap" aria-describedby="desc-narrow-gap"><source src="assets/film/narrow-gap.mp4" type="video/mp4"><a href="assets/film/narrow-gap.mp4">Play Through a 60 cm passage</a></video>
-          <figcaption id="desc-narrow-gap">The torso turns sideways to clear the block walls. The head stays pointed along the passage until the robot steps back into open space.</figcaption>
+          <div class="clip-head"><h3 id="title-narrow-gap">Turning sideways through a narrow gap</h3></div>
+          <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="540" poster="assets/film/narrow-gap.webp" aria-labelledby="title-narrow-gap"><source src="assets/film/narrow-gap.mp4" type="video/mp4"><a href="assets/film/narrow-gap.mp4">Play the narrow-gap experiment</a></video>
         </figure>
         <figure class="field-feature" id="trial-indoor-stairs">
           <div class="clip-head"><h3 id="title-indoor-stairs">Crossing a staircase</h3></div>
-          <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="540" poster="assets/film/indoor-stairs.webp" aria-labelledby="title-indoor-stairs" aria-describedby="desc-indoor-stairs"><source src="assets/film/indoor-stairs.mp4" type="video/mp4"><a href="assets/film/indoor-stairs.mp4">Play Crossing a staircase</a></video>
-          <figcaption id="desc-indoor-stairs">The T800 climbs a short wooden staircase, walks across its top, and steps down on the far side.</figcaption>
+          <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="540" poster="assets/film/indoor-stairs.webp" aria-labelledby="title-indoor-stairs"><source src="assets/film/indoor-stairs.mp4" type="video/mp4"><a href="assets/film/indoor-stairs.mp4">Play Crossing a staircase</a></video>
         </figure>
         <figure class="field-feature" id="trial-crowded-plaza">
-          <div class="clip-head"><h3 id="title-crowded-plaza">Walking among pedestrians</h3></div>
-          <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="540" poster="assets/film/crowded-plaza-full.webp" aria-labelledby="title-crowded-plaza" aria-describedby="desc-crowded-plaza"><source src="assets/film/crowded-plaza-full.mp4" type="video/mp4"><a href="assets/film/crowded-plaza-full.mp4">Play Walking among pedestrians</a></video>
-          <figcaption id="desc-crowded-plaza">The T800 climbs the plaza steps, continues through a covered walkway, and crosses the open plaza among pedestrians. Shown at 10× speed.</figcaption>
+          <div class="clip-head"><h3 id="title-crowded-plaza">Daytime outdoor tour</h3></div>
+          <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="540" poster="assets/film/crowded-plaza-full.webp" aria-labelledby="title-crowded-plaza"><source src="assets/film/crowded-plaza-full.mp4" type="video/mp4"><a href="assets/film/crowded-plaza-full.mp4">Play Daytime outdoor tour</a></video>
         </figure>
         <figure class="field-feature" id="trial-night-walk">
-          <div class="clip-head"><h3 id="title-night-walk">Following a route at night</h3></div>
-          <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="540" poster="assets/film/night-walk-full.webp" aria-labelledby="title-night-walk" aria-describedby="desc-night-walk"><source src="assets/film/night-walk-full.mp4" type="video/mp4"><a href="assets/film/night-walk-full.mp4">Play Following a route at night</a></video>
-          <figcaption id="desc-night-walk">The T800 climbs the outdoor steps, follows a walkway past construction barriers, and emerges into the lit shopping plaza. Shown at 10× speed.</figcaption>
+          <div class="clip-head"><h3 id="title-night-walk">Nighttime outdoor tour</h3></div>
+          <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="540" poster="assets/film/night-walk-full.webp" aria-labelledby="title-night-walk"><source src="assets/film/night-walk-full.mp4" type="video/mp4"><a href="assets/film/night-walk-full.mp4">Play Nighttime outdoor tour</a></video>
+        </figure>
+        <figure class="field-feature" id="trial-side-kick">
+          <div class="clip-head"><h3 id="title-side-kick">Recovery from a lateral push</h3></div>
+          <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="540" poster="assets/film/side-kick.webp" aria-labelledby="title-side-kick"><source src="assets/film/side-kick.mp4" type="video/mp4"><a href="assets/film/side-kick.mp4">Play Recovery from a lateral push</a></video>
+        </figure>
+        <figure class="field-feature" id="trial-leg-contact">
+          <div class="clip-head"><h3 id="title-leg-contact">Recovery from repeated kicks</h3></div>
+          <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="540" poster="assets/film/leg-contact.webp" aria-labelledby="title-leg-contact"><source src="assets/film/leg-contact.mp4" type="video/mp4"><a href="assets/film/leg-contact.mp4">Play Recovery from repeated kicks</a></video>
+        </figure>
+        <figure class="field-feature" id="trial-plaza-steps">
+          <div class="clip-head"><h3 id="title-plaza-steps">Outdoor stair ascent</h3></div>
+          <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="540" poster="assets/film/plaza-steps.webp" aria-labelledby="title-plaza-steps"><source src="assets/film/plaza-steps.mp4" type="video/mp4"><a href="assets/film/plaza-steps.mp4">Play Outdoor stair ascent</a></video>
+        </figure>
+        <figure class="field-feature" id="trial-scaffold-walk">
+          <div class="clip-head"><h3 id="title-scaffold-walk">Navigating a narrow walkway</h3></div>
+          <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="540" poster="assets/film/scaffold-walk.webp" aria-labelledby="title-scaffold-walk"><source src="assets/film/scaffold-walk.mp4" type="video/mp4"><a href="assets/film/scaffold-walk.mp4">Play Navigating a narrow walkway</a></video>
         </figure>
       </div>
     </div></section>
@@ -135,15 +152,15 @@
     <section class="method-section wrap" id="method" aria-labelledby="method-title">
       <div class="section-heading"><h2 id="method-title">How LoGo works</h2><p class="section-intro">The policy receives a head-mounted depth image, recent proprioception, and a goal. Its actor outputs 23 joint-position targets for the T800, including the head yaw that determines the next view.</p></div>
       <figure class="wide-figure" id="implementation">
-        <a href="assets/figures/framework.webp" data-figure="LoGo policy architecture" class="figure-open"><img src="assets/figures/framework.webp" width="2300" height="701" loading="lazy" alt="Architecture of a single actor combining Body State from proprioception, Spatial Memory from visual history, and Immediate Surrounding from the current depth image."><span class="enlarge" aria-hidden="true">Enlarge figure</span></a>
-        <figcaption>Body State and Spatial Memory learn from auxiliary targets during training. The Immediate Surrounding module learns to weight the current view through the policy objective.</figcaption>
+        <img src="assets/figures/framework.webp" width="2300" height="701" alt="Architecture of a single actor combining Body State from proprioception, Spatial Memory from visual history, and Immediate Surrounding from the current depth image.">
+        <figcaption><strong>Overview of the LoGo framework.</strong> Body State, Spatial Memory, and Immediate Surrounding modules fuse body-state estimates, visual history, and body-conditioned features in a unified policy for task-aware active perception and goal-directed legged mobility.</figcaption>
       </figure>
-      <div class="module-heading" id="policy-clips"><h3>Inside the policy</h3><p>Three clips follow the signals in simulation.</p></div>
+      <div class="module-heading" id="policy-clips"><h3>Inside the policy</h3></div>
       <div class="module-grid">
         <figure class="clip-card">
           <div class="clip-head"><h3 id="title-body-state">Body State</h3></div>
           <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="960" height="540" poster="assets/film/body-state.webp" aria-labelledby="title-body-state" aria-describedby="desc-body-state"><source src="assets/film/body-state.mp4" type="video/mp4"><a href="assets/film/body-state.mp4">Play Body State</a></video>
-          <figcaption id="desc-body-state">Recent joint and inertial measurements help estimate body velocity and foot contact. The plots compare these estimates with simulator measurements.</figcaption>
+          <figcaption id="desc-body-state">Recent joint and inertial measurements help estimate body velocity and foot contact. The inset shows the robot’s estimated horizontal speed and the probability that each foot is in contact with the ground.</figcaption>
         </figure>
         <figure class="clip-card">
           <div class="clip-head"><h3 id="title-spatial-memory">Spatial Memory</h3></div>
@@ -158,11 +175,11 @@
       </div>
       <figure class="clip-card policy-replay" id="s-bend-replay">
         <div class="clip-head"><h3 id="s-bend-replay-title">Visual attention through an S-bend</h3></div>
-        <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="1920" height="900" poster="assets/film/s-bend-replay.webp?v=3" aria-labelledby="s-bend-replay-title" aria-describedby="s-bend-replay-caption">
-          <source src="assets/film/s-bend-replay.mp4?v=3" type="video/mp4">
-          <a href="assets/film/s-bend-replay.mp4?v=3">Watch the S-bend replay</a>
+        <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="1920" height="1040" poster="assets/film/s-bend-replay.webp?v=6" aria-labelledby="s-bend-replay-title" aria-describedby="s-bend-replay-caption">
+          <source src="assets/film/s-bend-replay.mp4?v=6" type="video/mp4">
+          <a href="assets/film/s-bend-replay.mp4?v=6">Watch the S-bend replay</a>
         </video>
-        <figcaption id="s-bend-replay-caption">With only the final goal specified, LoGo navigates around two offset walls. As the robot turns, the replay shows its path and head direction alongside its depth image, cross-attention map, and self-attention map.</figcaption>
+        <figcaption id="s-bend-replay-caption">The T800 weaves between two staggered walls to reach the green goal marker. The blue line traces its route, and the orange cone shows where its head camera points as it turns. Warmer colors in the cross-attention and self-attention maps highlight the regions of the depth image that receive more weight.</figcaption>
       </figure>
     </section>
 
@@ -202,10 +219,6 @@
       </div>
     </div></section>
   </main>
-  <dialog id="figure-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-bar"><strong id="dialog-title">Project figure</strong><div><button id="zoom-figure" type="button" aria-pressed="false">Zoom in</button><a id="original" href="assets/figures/framework.webp" target="_blank" rel="noopener">Open image</a><button id="close-figure" type="button" autofocus>Close</button></div></div>
-    <div class="dialog-image" tabindex="0" aria-label="Scrollable figure viewport"><img id="expanded-figure" alt=""></div>
-  </dialog>
   <footer class="site-foot"><div class="wrap"><a class="wordmark" href="#main" aria-label="LoGo home">LoGo<span>.</span></a><a href="#main">Back to top</a></div></footer>
 </body>
 </html>
