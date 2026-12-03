@@ -1,0 +1,64 @@
+.field-showcase {
+  --field-muted: #bfc3c9;
+  background: var(--page);
+  color: #fff;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(3.75rem, 7vw, 7rem);
+}
+.field-showcase .field-intro {
+  grid-template-columns: minmax(0, 1.8fr) minmax(12rem, 1fr);
+  align-items: end;
+  gap: clamp(2rem, 6.5vw, 7rem);
+  margin-bottom: clamp(1.85rem, 4vw, 3.5rem);
+}
+.field-showcase h2 { max-width: 18ch; color: #fff; }
+.field-showcase .section-intro { max-width: 49ch; color: var(--field-muted); }
+.field-showcase .field-count {
+  display: block;
+  border-color: #6e7581;
+  padding-left: 1.3rem;
+}
+.field-showcase .field-count b {
+  display: block;
+  font-size: clamp(2.35rem, 4.5vw, 4rem);
+  letter-spacing: -.06em;
+  color: #fff;
+}
+.field-showcase .field-count p {
+  max-width: 33ch;
+  margin: .35rem 0 0;
+  font-size: .94rem;
+  color: var(--field-muted);
+}
+.field-deck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.8rem, 3.3vw, 3rem) clamp(1.25rem, 2.6vw, 2.2rem);
+}
+.field-feature {
+  min-width: 0;
+}
+.field-feature video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: .35rem;
+  background: #08090a;
+}
+.field-feature .clip-head h3 {
+  color: #fff;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+}
+.field-feature figcaption {
+  margin-top: .65rem;
+  max-width: 58ch;
+  line-height: 1.5;
+  color: #d1d4d9;
+}
+@media (max-width: 39rem) {
+  .field-showcase .field-intro { grid-template-columns: 1fr; gap: 1.1rem; }
+  .field-showcase .field-count { display: flex; gap: 1rem; align-items: center; padding-left: .85rem; }
+  .field-showcase .field-count p { margin: 0; }
+  .field-deck { grid-template-columns: minmax(0, 1fr); }
+}
